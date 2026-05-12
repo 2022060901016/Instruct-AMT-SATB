@@ -1,0 +1,37 @@
+### train_baseline.yaml ###
+
+# ================= 1. 模型与路径 =================
+model_name_or_path: /root/autodl-tmp/Qwen2.5-Omni/Qwen/Qwen2___5-Omni-7B
+template: qwen2_audio
+
+# ================= 2. 数据集 =================
+dataset: instruct_amt
+cutoff_len: 1536 # 【关键修改】加大截断长度，防止 MIDI Token 被切断
+max_samples: 100000 
+overwrite_cache: true
+preprocessing_num_workers: 14
+
+# ================= 3. 训练方法 =================
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_target: all
+lora_rank: 16
+lora_alpha: 32
+
+# ================= 4. 显存优化 (极限榨干 4090) =================
+per_device_train_batch_size: 1  
+gradient_accumulation_steps: 16 
+learning_rate: 1.0e-4
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true
+flash_attn: fa2 
+gradient_checkpointing: true # 【关键新增】24G 显存跑长序列的绝对保命符
+
+# ================= 5. 日志与保存 =================
+output_dir: /root/autodl-tmp/choral_transcription/saves/qwen2_audio/lora/baseline_v1
+logging_steps: 10
+save_steps: 500
+plot_loss: true

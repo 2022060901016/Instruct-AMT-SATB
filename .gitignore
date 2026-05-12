@@ -1,0 +1,25 @@
+# Models and checkpoints
+*.ckpt
+*.safetensors
+*.pth
+*.pt
+*.bin
+output/
+
+# Datasets and audio/midi files
+dataset/
+*.wav
+*.mp3
+*.mid
+*.midi
+*.npz
+eval_midis/
+*.json
+*.jsonl
+
+# Python cache and IDE files
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.idea/

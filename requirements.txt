@@ -1,0 +1,14 @@
+torch
+transformers
+peft
+librosa
+miditok>=3.0.0
+mir_eval
+pretty_midi
+pandas
+numpy
+matplotlib
+seaborn
+scikit-learn
+tqdm
+pyyaml
