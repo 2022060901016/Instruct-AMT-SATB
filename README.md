@@ -80,24 +80,32 @@ python evaluation/evaluate_mir_metrics.py
 
 1. Latent Space Decoupling (t-SNE)
 By extracting the deep hidden states of the LLM right before generating the first token, we demonstrate that the text prompt successfully forces the model to decouple the highly entangled audio into four distinct voice latent spaces.
-![t-SNE Clustering](assets/tsne_voice_decoupling.png)
+<p align="center">
+  <img src="assets/tsne_voice_decoupling.png" width="500">
+</p>
 
 2. Cross-Modal Attention Alignment
 By applying LogNorm and threshold truncation, we successfully filtered out the "Attention Sink" noise inherent in LLMs. The resulting diagonal clearly proves the strict temporal alignment between the generated MIDI tokens and the source audio.
-![Attention Alignment](assets/attention_heatmap_0000_log.png)
+<p align="center">
+  <img src="assets/attention_heatmap_0000_log.png" width="500">
+</p>
 
 🎵 End-to-End Transcription Case Study
 
 Here is a real inference example demonstrating the effectiveness of our LoRA fine-tuning for Format Alignment.
 
 id:             "sample_0000"
+
 instruction:    "Transcribe the Tenor part."
+
 ground_truth:   "4 174 52 101 133 198 54 101 117 4 174 47 101 117 182 52 101 141 4 182 45 101 125 198 44 101 141 4 198 45 101 133 4 190 47 101 117 198 45 101 113 202 47 101 113 4 174 49 101 117 182 47 101 125 198 49 101 133 4 190 44 101 125 4 174 42 101 121 186 41 101 111 188 39 101 111 190 41 101 117 198 46 101 117"
 
 ✅ LoRA Finetuned Output (Ours):
+
 "4 174 52 101 133 198 54 101 117 4 174 47 101 117 182 52 101 149 4 198 44 101 133 4 190 45 101 141 4 190 47 101 117 198 45 101 113 202 47 101 113 4 174 49 101 117 182 50 101 113 186 47 101 113 190 52 101 141 4 190 44 101 117 198 45 101 117 4 174 42 101 117 182 39 101 117 190 41 101 117 198 46 101 117"
 (Perfect pixel-level alignment with the Ground Truth REMI sequence!)
 
 ❌ Base Model Output (Zero-shot Failure):
+
 "The tenor part in the provided score is played by the viola, and it is notated as follows: ``` X:1 L:1/4 M:3/4 I:linebreak $$ V:1 clef=treble %%MIDI program 42 K:Db $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ $$ "
 (Instead of structured REMI tokens, the base LLM attempts to use ABC notation but yields only a few inaccurate notes before rapidly collapsing into severe autoregressive degeneration.)
